@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>卡密生成器 - 专业工具</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-key"></i> 卡密生成器</h1>
+            <p class="subtitle">批量生成唯一序列号/激活码/兑换码</p>
+        </header>
+
+        <main>
+            <!-- 控制面板 -->
+            <section class="control-panel">
+                <h2><i class="fas fa-sliders-h"></i> 生成设置</h2>
+                
+                <div class="form-group">
+                    <label for="quantity">
+                        <i class="fas fa-hashtag"></i> 生成数量
+                    </label>
+                    <input type="number" id="quantity" min="1" max="1000" value="10">
+                </div>
+
+                <div class="form-group">
+                    <label for="length">
+                        <i class="fas fa-ruler"></i> 卡密长度
+                    </label>
+                    <input type="number" id="length" min="4" max="32" value="16">
+                </div>
+
+                <div class="form-group">
+                    <label for="format">
+                        <i class="fas fa-code"></i> 格式类型
+                    </label>
+                    <select id="format">
+                        <option value="mixed">混合型 (字母+数字)</option>
+                        <option value="numbers">纯数字</option>
+                        <option value="letters">纯字母</option>
+                        <option value="uppercase">大写字母+数字</option>
+                        <option value="hex">十六进制</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <i class="fas fa-columns"></i> 分组显示
+                    </label>
+                    <select id="grouping">
+                        <option value="4-4-4-4">XXXX-XXXX-XXXX-XXXX</option>
+                        <option value="5-5-5">XXXXX-XXXXX-XXXXX</option>
+                        <option value="8-8">XXXXXXXX-XXXXXXXX</option>
+                        <option value="none">无分隔符</option>
+                    </select>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="excludeSimilar" checked>
+                    <label for="excludeSimilar">
+                        排除相似字符 (0/O, 1/I/l)
+                    </label>
+                </div>
+
+                <button id="generateBtn" class="btn-primary">
+                    <i class="fas fa-bolt"></i> 立即生成
+                </button>
+            </section>
+
+            <!-- 结果区域 -->
+            <section class="results-panel">
+                <div class="results-header">
+                    <h2><i class="fas fa-list"></i> 生成结果</h2>
+                    <div class="actions">
+                        <button id="copyBtn" class="btn-secondary">
+                            <i class="far fa-copy"></i> 复制全部
+                        </button>
+                        <button id="exportBtn" class="btn-secondary">
+                            <i class="fas fa-download"></i> 导出文件
+                        </button>
+                        <button id="clearBtn" class="btn-secondary">
+                            <i class="fas fa-trash"></i> 清空
+                        </button>
+                    </div>
+                </div>
+
+                <div class="results-info">
+                    <span id="countDisplay">已生成 0 个卡密</span>
+                    <span id="timestamp">上次生成: --</span>
+                </div>
+
+                <div id="resultsContainer" class="results-container">
+                    <div class="empty-state">
+                        <i class="fas fa-key fa-3x"></i>
+                        <p>点击上方按钮生成卡密</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>© 2023 卡密生成器 | 仅供合法用途使用</p>
+            <p class="tip">
+                <i class="fas fa-lightbulb"></i> 
+                提示：卡密可用于软件激活、会员兑换、礼品券等场景
+            </p>
+        </footer>
+    </div>
+
+    <!-- 通知弹窗 -->
+    <div id="notification" class="notification">
+        <span id="notificationText">操作成功！</span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
